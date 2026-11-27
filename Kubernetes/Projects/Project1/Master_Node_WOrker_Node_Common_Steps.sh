@@ -45,5 +45,5 @@ dnf list kubeadm --showduplicates --disableexcludes=kebernetes
 dnf install -y cri-o kubelet-1.34.8-150500.1.1 kubeadm-1.34.8-150500.1.1 kubectl-1.34.8-150500.1.1
 systemctl enable --now crio
 systemctl enable --now kubelet
-
+systemctl start cri-o kubelet
 
