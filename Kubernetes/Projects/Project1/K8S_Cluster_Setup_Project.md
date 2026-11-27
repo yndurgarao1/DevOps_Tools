@@ -79,6 +79,7 @@ EOF
 
 #systemctl enable --now crio
 #systemctl enable --now kubelet
+#systemctl start cri-o kubelet
 
 ====
 **Below Command need to execute in Master Node 
@@ -94,7 +95,7 @@ EOF
 ====
 **Below Command need to be executed in master node 
 #kubectl get nodes --output wide 
-#kubectl get pods -A 
+#kubectl get pods -A
 
 
 
