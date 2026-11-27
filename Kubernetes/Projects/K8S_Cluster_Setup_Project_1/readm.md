@@ -1100,7 +1100,7 @@ Snapshot saved at etcd3-backup1.db
 Server version 3.7.0
 ====
 [root@etcd1 ec2-user]# ls
-cert_gen  etcd-v3.7.3-linux-amd64  etcd-v3.7.3-linux-amd64.tar.gz  etcd1-backup.db  etcd1-backup1.db  etcd1.db.part  etcd3-backup1.db
+etcd3-backup1.db
 [root@etcd1 ec2-user]#
 
 
