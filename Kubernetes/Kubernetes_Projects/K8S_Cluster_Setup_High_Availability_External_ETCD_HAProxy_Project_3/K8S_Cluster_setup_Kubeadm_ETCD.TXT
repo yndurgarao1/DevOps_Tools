@@ -1,0 +1,196 @@
+Step:1 Setup ETCD in all etcd nodes
+Please refer ETCD_Seup.txt file 
+
+Step:2 Setup cfssl & cfssljson in one of the ETCD node 
+Please refer cfssl_cfssljson_Setup.txt file
+Config files:
+[root@etcd-1 cert]# cat ca-config.json
+{
+  "signing": {
+    "default": {
+      "expiry": "8760h"
+    },
+    "profiles": {
+      "etcd": {
+        "expiry": "8760h",
+        "usages": [
+          "signing",
+          "key encipherment",
+          "server auth"
+        ]
+      }
+    }
+  }
+}
+[root@etcd-1 cert]# cat ca-cert.json
+{
+  "CN": "etcd-server",
+  "hosts": [
+    "127.0.0.1",
+    "20.30.20.150",
+    "20.30.20.171",
+    "20.30.20.119",
+    "etcd-1",
+    "etcd-2",
+    "etcd-3"
+  ],
+  "key": {
+    "algo": "rsa",
+    "size": 2048
+  },
+  "names": [
+    {
+      "C": "India",
+      "L": "Hyderabad",
+      "O": "Self-learning",
+      "OU": "CA",
+      "ST": "Telagana"
+    }
+  ]
+}
+
+[root@etcd-1 cert]#
+
+Step: 3 Generate Root Certificates for CA in EC2 Instace cfssl configured etcd node
+[root@etcd-1 cert]# cfssl gencert -initca ca-cert.json | cfssljson -bare ca
+2026/11/15 01:35:47 [INFO] generating a new CA key and certificate from CSR
+2026/11/15 01:35:47 [INFO] generate received request
+2026/11/15 01:35:47 [INFO] received CSR
+2026/11/15 01:35:47 [INFO] generating key: rsa-2048
+2026/11/15 01:35:47 [INFO] encoded CSR
+2026/11/15 01:35:47 [INFO] signed certificate with serial number 421349425144920973658917926196559797874262274862
+[root@etcd-1 cert]# ls
+ca-cert.json  ca-config.json  ca-key.pem  ca.csr  ca.pem
+[root@etcd-1 cert]#
+
+Step: 4 Generate Server Certificate
+[root@etcd-1 cert]# vi ca-cert.json
+[root@etcd-1 cert]# cfssl gencert -ca ca.pem -ca-key ca-key.pem -config ca-config.json -profile etcd ca-cert.json | cfssljson -bare etcd
+2026/11/15 02:00:13 [INFO] generate received request
+2026/11/15 02:00:13 [INFO] received CSR
+2026/11/15 02:00:13 [INFO] generating key: rsa-2048
+2026/11/15 02:00:13 [INFO] encoded CSR
+2026/11/15 02:00:13 [INFO] signed certificate with serial number 357154100994170576136316972018465917399614591017
+[root@etcd-1 cert]#
+
+[root@etcd-1 cert]# ls -lt
+total 32
+-rw-------. 1 root root 1675 Nov 15 02:00 etcd-key.pem
+-rw-r--r--. 1 root root 1123 Nov 15 02:00 etcd.csr
+-rw-r--r--. 1 root root 1452 Nov 15 02:00 etcd.pem
+-rwxr-xr-x. 1 root root  359 Nov 15 01:59 ca-cert.json
+-rw-------. 1 root root 1679 Nov 15 01:35 ca-key.pem
+-rw-r--r--. 1 root root 1017 Nov 15 01:35 ca.csr
+-rw-r--r--. 1 root root 1346 Nov 15 01:35 ca.pem
+-rwxr-xr-x. 1 root root  258 Nov 15 01:27 ca-config.json
+[root@etcd-1 cert]#
+
+Step: 5 Copy the Certificates to other etcd nodes 
+
+Add pem key of other etcd pem file in existing node and copy the files to respective folder
+
+[root@etcd-1 cert]# vi server_key
+[root@etcd-1 cert]# cat server_key
+-----BEGIN RSA PRIVATE KEY-----
+MIIEpAIBAAKCAQEArkBknOqU33OwQ/ryzuntaSoGZXm1MdcgAyT8YMw+274QoNpD
+HwXptEzHd/maIaurSwfTK82UHbkmmscnATmXeQJSDLnKnZXdS1cf/o3Xv1f3LVx7
+ej9Peh0FDJGy/ulZ9MVMzb57CMWE/6v8GdCE1jlEJob1pRbyXwyj7Y/F2gN8xSiX
+rpXkTmOgioCdfftvrQECcKyqAo6B7LFZ0pCOQf1veCjdZbMrFwsZMc2usHHSWfGy
+4QmWAAO8id5BryTVCg87EPDlxBVBVoGbqgjqFLmg297QDf/GJ3pNwpM1d2MbOTfv
+9185f3vUhBhPxKP9VJS0SEtRRUYa8eXQOUiR/wIDAQABAoIBAGZTMAIpivTRBeBV
+vEIfgqfv4sOyPeIftw/Bp2bcack2iqM6qJHOMhgLwlLEw2skWTl9RdeCKIlv0aiw
+bEo+3KFV6ILKk54IhGQarJIaD2iwqlj75xK5nN1Tr0RbRuaEd6vSNLDZO3zCKMDO
+6QLrvSXjiQ6q0BN7Lyb70EPP2tqTm44cuz4sPIyqNp41sMfyBtlRXQ/hpiJTo8ep
+BpnGG0l9sFWn70s6+xcrvfxamr0SXA/hPXqJ8wWRiKxgm3b9AzUPjnDdgb6eQgqN
+xgyQNQ0usXMM6gCaFZzSVrnvYheXP7pJuWF/4NLuTrypMI9Mxqs0wCFVdTnOWv9z
+4YF155ECgYEA2I7mbAOCj/uHIvq0vTs9paImVJEwDnjw3Iusyn0qWULQwemDnLmF
+IhkrPVSeMAZjGwcYIMBaG35yFXr5FDmGk/Qw1y6xxHovqxYvftclmP+0o5dx7g3U
+dx3215uQF6gSrecD1WapWyZvxOIFcj8O7FDTJBq5PiuvQVSIi/d4SDcCgYEAzfzu
+HUEPcJoLmP+G6ldAJhHZw+3gd2eE+tq8gRs+RmajlSRs7lO72ILmrsUU5J7qMjCo
+Khlzs1Eh6WDuiABw6BoWbfBPJNOgEdosvOulEFKmxFrfisAXJuSwTicGVfc3htWa
+XcSzRarFoew+S1ywyQpwQsufnT7o0QxcBC7tEHkCgYBqUj5u6YpAho1ibxQtk9hA
+acvH2UBu2pHmteyvvaP9DwDPM4aae7sRcqn4AoNnsLsXmfQOoGGc/gek5CtF8rhQ
+C6OvAg3lGNgud0X6UEb1RxW4+7HD3qZhlSSL1qR3+Nyy5KjNLQoY5lYZo55o6Oy6
+uTPwle48x9XTjV082tMDIQKBgQCgIJjyANuByx5s52b30K+7aHECkG7II58KavPS
+4Vy92Zgcnl5XvpvuKYQuJGKjfq3MKmrvny2EHfPguktzSfR7WZxKBl9f32s1tYbF
+reF5GOcvCP1xnPXidDBh8JBKT43IsU/4yKob5C8SOtYKO5nqDsVKB4Si9n6B07vM
+PLZo8QKBgQDGboHjr8h+u4QInqBjqzjDPQlJF8ZYCREQRYK4/GQTCFbIcLwc94+7
+4JWe6I6tM+cxX9hrJQs9GweOQYLlKhgQIuD2w8B1d+R8/bjddRIT7AEmib7Sg4Lq
+TWYHtoIXKRi0aRhUUXwdxh74xbpz3Faw3RsBg1TM7vhwBLutbeQ+9w==
+-----END RSA PRIVATE KEY-----
+[root@etcd-1 cert]#
+
+[root@etcd-1 cert]# chmod 600 server_key
+
+[root@etcd-1 cert]# scp -i server_key ca-key.pem ca.pem etcd-key.pem etcd.pem ec2-user@20.30.20.171:/home/ec2-user/
+ca-key.pem                                                                                                   100% 1679     4.2MB/s   00:00
+ca.pem                                                                                                       100% 1346     4.4MB/s   00:00
+etcd-key.pem                                                                                                 100% 1675     4.9MB/s   00:00
+etcd.pem                                                                                                     100% 1452     3.9MB/s   00:00
+[root@etcd-1 cert]# scp -i server_key ca-key.pem ca.pem etcd-key.pem etcd.pem ec2-user@20.30.20.119:/home/ec2-user/
+The authenticity of host '20.30.20.119 (20.30.20.119)' can't be established.
+ED25519 key fingerprint is SHA256:wuX4+CbyFCjjBFP/QokfYssVC8goFLyIGLy7mxuMsn4.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '20.30.20.119' (ED25519) to the list of known hosts.
+ca-key.pem                                                                                                   100% 1679     3.8MB/s   00:00
+ca.pem                                                                                                       100% 1346     4.0MB/s   00:00
+etcd-key.pem                                                                                                 100% 1675     3.8MB/s   00:00
+etcd.pem                                                                                                     100% 1452     4.4MB/s   00:00
+[root@etcd-1 cert]#
+
+Step: 6 Move the certificates to /etc/etcd/pki ( in all etcd nodes )
+
+[root@etcd-1 cert]# mv ca-key.pem ca.pem etcd-key.pem etcd.pem /etc/ssl/
+
+[root@etcd-3 ec2-user]# mkdir -p /etc/etcd/pki
+[root@etcd-3 ec2-user]# mkdir -p /var/lib/etcd
+
+[root@etcd-1 cert]# mv ca-key.pem ca.pem etcd-key.pem etcd.pem /etc/etcd/pki
+
+[root@etcd-1 ssl]# vi /etc/systemd/system/etcd.service
+[root@etcd-1 ssl]# cat /etc/systemd/system/etcd.service
+[Unit]
+Description=etcd
+After=network.target
+
+[Service]
+Type=notify
+
+ExecStart=/usr/local/bin/etcd \
+ --name=etcd1 \
+ --data-dir=/var/lib/etcd \
+ --cert-file=/etc/etcd/pki/etcd.pem \
+ --key-file=/etc/etcd/pki/etcd-key.pem \
+ --peer-cert-file=/etc/etcd/pki/etcd.pem \
+ --peer-key-file=/etc/etcd/pki/etcd-key.pem \
+ --trusted-ca-file=/etc/etcd/pki/ca.pem \
+ --peer-trusted-ca-file=/etc/etcd/pki/ca.pem \
+ --initial-advertise-peer-urls=https://20.30.20.150:2380 \
+ --listen-peer-urls=https://20.30.20.150:2380 \
+ --listen-client-urls=https://20.30.20.150:2379,https://127.0.0.1:2379 \
+ --advertise-client-urls=https://20.30.20.150:2379 \
+ --initial-cluster=etcd1=https://20.30.20.150:2380,etcd2=https://20.30.20.171:2380,etcd3=https://20.30.20.119:2380 \
+ --initial-cluster-token=etcd-cluster \
+ --initial-cluster-state=new
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+[root@etcd-1 ssl]#
+
+For etcd node 2 and etcd node 3 
+Replace:
+etcd1 → etcd2
+node1 private ip address  → node2 private ip address
+
+
+ 
+
+
+
+
+
+

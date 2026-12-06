@@ -1,0 +1,259 @@
+[root@k8s-maser-node ec2-user]# sh common_steps.sh
+Amazon Linux 2023 repository                                                                             71 MB/s |  92 MB     00:01
+Amazon Linux 2023 Kernel Livepatch repository                                                           1.1 MB/s | 122 kB     00:00
+Dependencies resolved.
+========================================================================================================================================
+ Package                               Architecture          Version                                   Repository                  Size
+========================================================================================================================================
+Installing:
+ iproute-tc                            x86_64                6.10.0-319.amzn2023.0.1                   amazonlinux                434 k
+Installing dependencies:
+ iptables-libs                         x86_64                1.8.8-3.amzn2023.0.2                      amazonlinux                401 k
+ libnetfilter_conntrack                x86_64                1.0.8-2.amzn2023.0.2                      amazonlinux                 58 k
+ libnfnetlink                          x86_64                1.0.1-19.amzn2023.0.2                     amazonlinux                 30 k
+
+Transaction Summary
+========================================================================================================================================
+Install  4 Packages
+
+Total download size: 922 k
+Installed size: 2.9 M
+Downloading Packages:
+(1/4): iptables-libs-1.8.8-3.amzn2023.0.2.x86_64.rpm                                                     16 MB/s | 401 kB     00:00
+(2/4): libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64.rpm                                           2.1 MB/s |  58 kB     00:00
+(3/4): iproute-tc-6.10.0-319.amzn2023.0.1.x86_64.rpm                                                     13 MB/s | 434 kB     00:00
+(4/4): libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64.rpm                                                    1.0 MB/s |  30 kB     00:00
+----------------------------------------------------------------------------------------------------------------------------------------
+Total                                                                                                   8.5 MB/s | 922 kB     00:00
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                                                                                1/1
+  Installing       : libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64                                                                      1/4
+  Installing       : libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64                                                             2/4
+  Installing       : iptables-libs-1.8.8-3.amzn2023.0.2.x86_64                                                                      3/4
+  Installing       : iproute-tc-6.10.0-319.amzn2023.0.1.x86_64                                                                      4/4
+  Running scriptlet: iproute-tc-6.10.0-319.amzn2023.0.1.x86_64                                                                      4/4
+  Verifying        : iproute-tc-6.10.0-319.amzn2023.0.1.x86_64                                                                      1/4
+  Verifying        : iptables-libs-1.8.8-3.amzn2023.0.2.x86_64                                                                      2/4
+  Verifying        : libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64                                                             3/4
+  Verifying        : libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64                                                                      4/4
+
+Installed:
+  iproute-tc-6.10.0-319.amzn2023.0.1.x86_64                               iptables-libs-1.8.8-3.amzn2023.0.2.x86_64
+  libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64                      libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64
+
+Complete!
+overlay
+br_netfilter
+net.bridge.bridge-nf-call-iptables  = 1
+net.ipv4.ip_forward                 = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+* Applying /etc/sysctl.d/00-defaults.conf ...
+kernel.printk = 8 4 1 7
+kernel.panic = 5
+net.ipv4.neigh.default.gc_thresh1 = 0
+net.ipv6.neigh.default.gc_thresh1 = 0
+net.ipv4.neigh.default.gc_thresh2 = 15360
+net.ipv6.neigh.default.gc_thresh2 = 15360
+net.ipv4.neigh.default.gc_thresh3 = 16384
+net.ipv6.neigh.default.gc_thresh3 = 16384
+net.ipv4.tcp_wmem = 4096 20480 4194304
+net.ipv4.ip_default_ttl = 127
+kernel.unprivileged_bpf_disabled = 1
+* Applying /usr/lib/sysctl.d/10-default-yama-scope.conf ...
+kernel.yama.ptrace_scope = 0
+* Applying /usr/lib/sysctl.d/50-coredump.conf ...
+kernel.core_pattern = |/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h
+kernel.core_pipe_limit = 16
+fs.suid_dumpable = 2
+* Applying /usr/lib/sysctl.d/50-default.conf ...
+kernel.sysrq = 16
+kernel.core_uses_pid = 1
+net.ipv4.conf.default.rp_filter = 2
+sysctl: setting key "net.ipv4.conf.all.rp_filter": Invalid argument
+net.ipv4.conf.default.accept_source_route = 0
+sysctl: setting key "net.ipv4.conf.all.accept_source_route": Invalid argument
+net.ipv4.conf.default.promote_secondaries = 1
+sysctl: setting key "net.ipv4.conf.all.promote_secondaries": Invalid argument
+net.ipv4.ping_group_range = 0 2147483647
+net.core.default_qdisc = fq_codel
+fs.protected_hardlinks = 1
+fs.protected_symlinks = 1
+fs.protected_regular = 1
+fs.protected_fifos = 1
+* Applying /usr/lib/sysctl.d/50-libkcapi-optmem_max.conf ...
+net.core.optmem_max = 81920
+* Applying /usr/lib/sysctl.d/50-pid-max.conf ...
+kernel.pid_max = 4194304
+* Applying /usr/lib/sysctl.d/60-amazon-linux-coredump.conf ...
+fs.suid_dumpable = 0
+* Applying /etc/sysctl.d/99-sysctl.conf ...
+* Applying /etc/sysctl.d/k8s.conf ...
+net.bridge.bridge-nf-call-iptables = 1
+net.ipv4.ip_forward = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+* Applying /etc/sysctl.conf ...
+[kubernetes]
+name=Kubernetes
+baseurl=https://pkgs.k8s.io/core:/stable:/v1.35/rpm/
+enabled=1
+gpgcheck=1
+gpgkey=https://pkgs.k8s.io/core:/stable:/v1.35/rpm/repodata/repomd.xml.key
+[cri-o]
+name=CRI-O
+baseurl=https://download.opensuse.org/repositories/isv:/cri-o:/stable:/v1.35/rpm/
+enabled=1
+gpgcheck=1
+gpgkey=https://download.opensuse.org/repositories/isv:/cri-o:/stable:/v1.35/rpm/repodata/repomd.xml.key
+CRI-O                                                                                                    26 kB/s |  12 kB     00:00
+Kubernetes                                                                                              252 kB/s |  29 kB     00:00
+Available Packages
+kubeadm.aarch64                                              1.35.0-150500.1.1                                                kubernetes
+kubeadm.ppc64le                                              1.35.0-150500.1.1                                                kubernetes
+kubeadm.s390x                                                1.35.0-150500.1.1                                                kubernetes
+kubeadm.src                                                  1.35.0-150500.1.1                                                kubernetes
+kubeadm.x86_64                                               1.35.0-150500.1.1                                                kubernetes
+kubeadm.aarch64                                              1.35.1-150500.1.1                                                kubernetes
+kubeadm.ppc64le                                              1.35.1-150500.1.1                                                kubernetes
+kubeadm.s390x                                                1.35.1-150500.1.1                                                kubernetes
+kubeadm.src                                                  1.35.1-150500.1.1                                                kubernetes
+kubeadm.x86_64                                               1.35.1-150500.1.1                                                kubernetes
+kubeadm.aarch64                                              1.35.2-150500.1.1                                                kubernetes
+kubeadm.ppc64le                                              1.35.2-150500.1.1                                                kubernetes
+kubeadm.s390x                                                1.35.2-150500.1.1                                                kubernetes
+kubeadm.src                                                  1.35.2-150500.1.1                                                kubernetes
+kubeadm.x86_64                                               1.35.2-150500.1.1                                                kubernetes
+kubeadm.aarch64                                              1.35.3-150500.1.1                                                kubernetes
+kubeadm.ppc64le                                              1.35.3-150500.1.1                                                kubernetes
+kubeadm.s390x                                                1.35.3-150500.1.1                                                kubernetes
+kubeadm.src                                                  1.35.3-150500.1.1                                                kubernetes
+kubeadm.x86_64                                               1.35.3-150500.1.1                                                kubernetes
+kubeadm.aarch64                                              1.35.4-150500.1.1                                                kubernetes
+kubeadm.ppc64le                                              1.35.4-150500.1.1                                                kubernetes
+kubeadm.s390x                                                1.35.4-150500.1.1                                                kubernetes
+kubeadm.src                                                  1.35.4-150500.1.1                                                kubernetes
+kubeadm.x86_64                                               1.35.4-150500.1.1                                                kubernetes
+kubeadm.aarch64                                              1.35.5-150500.1.1                                                kubernetes
+kubeadm.ppc64le                                              1.35.5-150500.1.1                                                kubernetes
+kubeadm.s390x                                                1.35.5-150500.1.1                                                kubernetes
+kubeadm.src                                                  1.35.5-150500.1.1                                                kubernetes
+kubeadm.x86_64                                               1.35.5-150500.1.1                                                kubernetes
+kubeadm.aarch64                                              1.35.6-150500.1.1                                                kubernetes
+kubeadm.ppc64le                                              1.35.6-150500.1.1                                                kubernetes
+kubeadm.s390x                                                1.35.6-150500.1.1                                                kubernetes
+kubeadm.src                                                  1.35.6-150500.1.1                                                kubernetes
+kubeadm.x86_64                                               1.35.6-150500.1.1                                                kubernetes
+kubeadm.aarch64                                              1.35.7-150500.1.1                                                kubernetes
+kubeadm.ppc64le                                              1.35.7-150500.1.1                                                kubernetes
+kubeadm.s390x                                                1.35.7-150500.1.1                                                kubernetes
+kubeadm.src                                                  1.35.7-150500.1.1                                                kubernetes
+kubeadm.x86_64                                               1.35.7-150500.1.1                                                kubernetes
+kubeadm.aarch64                                              1.35.8-150500.1.1                                                kubernetes
+kubeadm.ppc64le                                              1.35.8-150500.1.1                                                kubernetes
+kubeadm.s390x                                                1.35.8-150500.1.1                                                kubernetes
+kubeadm.src                                                  1.35.8-150500.1.1                                                kubernetes
+kubeadm.x86_64                                               1.35.8-150500.1.1                                                kubernetes
+kubeadm.aarch64                                              1.35.9-150500.1.1                                                kubernetes
+kubeadm.ppc64le                                              1.35.9-150500.1.1                                                kubernetes
+kubeadm.s390x                                                1.35.9-150500.1.1                                                kubernetes
+kubeadm.src                                                  1.35.9-150500.1.1                                                kubernetes
+kubeadm.x86_64                                               1.35.9-150500.1.1                                                kubernetes
+kubeadm.aarch64                                              1.35.10-150500.1.1                                               kubernetes
+kubeadm.ppc64le                                              1.35.10-150500.1.1                                               kubernetes
+kubeadm.s390x                                                1.35.10-150500.1.1                                               kubernetes
+kubeadm.src                                                  1.35.10-150500.1.1                                               kubernetes
+kubeadm.x86_64                                               1.35.10-150500.1.1                                               kubernetes
+kubeadm.aarch64                                              1.35.11-150500.1.1                                               kubernetes
+kubeadm.ppc64le                                              1.35.11-150500.1.1                                               kubernetes
+kubeadm.s390x                                                1.35.11-150500.1.1                                               kubernetes
+kubeadm.src                                                  1.35.11-150500.1.1                                               kubernetes
+kubeadm.x86_64                                               1.35.11-150500.1.1                                               kubernetes
+Last metadata expiration check: 0:00:02 ago on Sun Nov 29 05:36:49 2026.
+Dependencies resolved.
+========================================================================================================================================
+ Package                            Architecture            Version                                  Repository                    Size
+========================================================================================================================================
+Installing:
+ cri-o                              x86_64                  1.35.12-150500.1.1                       cri-o                         27 M
+ kubeadm                            x86_64                  1.35.11-150500.1.1                       kubernetes                    12 M
+ kubectl                            x86_64                  1.35.11-150500.1.1                       kubernetes                    11 M
+ kubelet                            x86_64                  1.35.11-150500.1.1                       kubernetes                    13 M
+Installing dependencies:
+ iptables-nft                       x86_64                  1.8.8-3.amzn2023.0.2                     amazonlinux                  183 k
+ kubernetes-cni                     x86_64                  1.8.0-150500.1.1                         kubernetes                   8.8 M
+ libnftnl                           x86_64                  1.2.2-2.amzn2023.0.2                     amazonlinux                   84 k
+Installing weak dependencies:
+ container-selinux                  noarch                  4:2.245.0-1.amzn2023                     amazonlinux                   58 k
+
+Transaction Summary
+========================================================================================================================================
+Install  8 Packages
+
+Total download size: 72 M
+Installed size: 355 M
+Downloading Packages:
+(1/8): iptables-nft-1.8.8-3.amzn2023.0.2.x86_64.rpm                                                     8.4 MB/s | 183 kB     00:00
+(2/8): container-selinux-2.245.0-1.amzn2023.noarch.rpm                                                  2.2 MB/s |  58 kB     00:00
+(3/8): libnftnl-1.2.2-2.amzn2023.0.2.x86_64.rpm                                                         2.6 MB/s |  84 kB     00:00
+(4/8): kubectl-1.35.11-150500.1.1.x86_64.rpm                                                             61 MB/s |  11 MB     00:00
+(5/8): kubeadm-1.35.11-150500.1.1.x86_64.rpm                                                             45 MB/s |  12 MB     00:00
+(6/8): kubelet-1.35.11-150500.1.1.x86_64.rpm                                                             56 MB/s |  13 MB     00:00
+(7/8): kubernetes-cni-1.8.0-150500.1.1.x86_64.rpm                                                        39 MB/s | 8.8 MB     00:00
+(8/8): cri-o-1.35.12-150500.1.1.x86_64.rpm                                                              2.9 MB/s |  27 MB     00:09
+----------------------------------------------------------------------------------------------------------------------------------------
+Total                                                                                                   7.4 MB/s |  72 MB     00:09
+CRI-O                                                                                                    22 kB/s | 2.4 kB     00:00
+Importing GPG key 0x40A2B579:
+ Userid     : "isv:cri-o OBS Project <isv:cri-o@build.opensuse.org>"
+ Fingerprint: 85B6 7D5C 5010 0B1A C8CE FE49 CBA9 C856 40A2 B579
+ From       : https://download.opensuse.org/repositories/isv:/cri-o:/stable:/v1.35/rpm/repodata/repomd.xml.key
+Key imported successfully
+Kubernetes                                                                                               46 kB/s | 1.7 kB     00:00
+Importing GPG key 0x9A296436:
+ Userid     : "isv:kubernetes OBS Project <isv:kubernetes@build.opensuse.org>"
+ Fingerprint: DE15 B144 86CD 377B 9E87 6E1A 2346 54DA 9A29 6436
+ From       : https://pkgs.k8s.io/core:/stable:/v1.35/rpm/repodata/repomd.xml.key
+Key imported successfully
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                                                                                1/1
+  Installing       : kubernetes-cni-1.8.0-150500.1.1.x86_64                                                                         1/8
+  Installing       : libnftnl-1.2.2-2.amzn2023.0.2.x86_64                                                                           2/8
+  Installing       : iptables-nft-1.8.8-3.amzn2023.0.2.x86_64                                                                       3/8
+  Running scriptlet: iptables-nft-1.8.8-3.amzn2023.0.2.x86_64                                                                       3/8
+  Running scriptlet: container-selinux-4:2.245.0-1.amzn2023.noarch                                                                  4/8
+  Installing       : container-selinux-4:2.245.0-1.amzn2023.noarch                                                                  4/8
+  Running scriptlet: container-selinux-4:2.245.0-1.amzn2023.noarch                                                                  4/8
+  Installing       : cri-o-1.35.12-150500.1.1.x86_64                                                                                5/8
+  Running scriptlet: cri-o-1.35.12-150500.1.1.x86_64                                                                                5/8
+  Installing       : kubelet-1.35.11-150500.1.1.x86_64                                                                              6/8
+  Running scriptlet: kubelet-1.35.11-150500.1.1.x86_64                                                                              6/8
+  Installing       : kubectl-1.35.11-150500.1.1.x86_64                                                                              7/8
+  Installing       : kubeadm-1.35.11-150500.1.1.x86_64                                                                              8/8
+  Running scriptlet: container-selinux-4:2.245.0-1.amzn2023.noarch                                                                  8/8
+  Running scriptlet: kubeadm-1.35.11-150500.1.1.x86_64                                                                              8/8
+  Verifying        : container-selinux-4:2.245.0-1.amzn2023.noarch                                                                  1/8
+  Verifying        : iptables-nft-1.8.8-3.amzn2023.0.2.x86_64                                                                       2/8
+  Verifying        : libnftnl-1.2.2-2.amzn2023.0.2.x86_64                                                                           3/8
+  Verifying        : cri-o-1.35.12-150500.1.1.x86_64                                                                                4/8
+  Verifying        : kubeadm-1.35.11-150500.1.1.x86_64                                                                              5/8
+  Verifying        : kubectl-1.35.11-150500.1.1.x86_64                                                                              6/8
+  Verifying        : kubelet-1.35.11-150500.1.1.x86_64                                                                              7/8
+  Verifying        : kubernetes-cni-1.8.0-150500.1.1.x86_64                                                                         8/8
+
+Installed:
+  container-selinux-4:2.245.0-1.amzn2023.noarch    cri-o-1.35.12-150500.1.1.x86_64         iptables-nft-1.8.8-3.amzn2023.0.2.x86_64
+  kubeadm-1.35.11-150500.1.1.x86_64                kubectl-1.35.11-150500.1.1.x86_64       kubelet-1.35.11-150500.1.1.x86_64
+  kubernetes-cni-1.8.0-150500.1.1.x86_64           libnftnl-1.2.2-2.amzn2023.0.2.x86_64
+
+Complete!
+Created symlink /etc/systemd/system/cri-o.service → /usr/lib/systemd/system/crio.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/crio.service → /usr/lib/systemd/system/crio.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/kubelet.service → /usr/lib/systemd/system/kubelet.service.
+[root@k8s-maser-node ec2-user]#
