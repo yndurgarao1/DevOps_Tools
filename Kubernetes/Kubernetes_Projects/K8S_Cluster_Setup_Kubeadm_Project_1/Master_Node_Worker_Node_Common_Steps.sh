@@ -21,7 +21,7 @@ sysctl --system
 setenforce 0
 
 sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
-KUBERNETES_VERSION=v1.35
+KUBERNETES_VERSION=v1.34
 
 
 cat <<EOF | tee /etc/yum.repos.d/kubernetes.repo
@@ -36,7 +36,7 @@ EOF
 #Container runtime installation guide 
 #https://kubernetes.io/docs/setup/production-environment/container-runtimes/
 
-CRIO_Version=v1.35
+CRIO_Version=v1.34
 cat <<EOF | tee /etc/yum.repos.d/cri-o.repo
 [cri-o]
 name=CRI-O
